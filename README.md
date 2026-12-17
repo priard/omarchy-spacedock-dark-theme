@@ -5,7 +5,7 @@ midnight blue windows with warm amber borders, turquoise highlights and two
 illustrated worlds. Start on the rings of Horizon, launch from Liftoff or leave
 Drift moving in the background.
 
-[Install](#install) · [Colors and syntax](#colors-and-syntax) · [Wallpapers](#wallpapers) · [Motion](#motion) · [Unlock](#unlock-into-horizon) · [Screensavers](#screensavers-and-about) · [Release notes](https://github.com/priard/omarchy-spacedock-dark-theme/releases/tag/v1.2.1)
+[Install](#install) · [Colors and syntax](#colors-and-syntax) · [Wallpapers](#wallpapers) · [Motion](#motion) · [Unlock](#unlock-into-horizon) · [Screensavers](#screensavers-and-about) · [Release notes](https://github.com/priard/omarchy-spacedock-dark-theme/releases/tag/v1.2.2)
 
 ![A 32:9 desktop with Neovim, Horizon, Foot and the Spacedock plugin](docs/desktop.webp)
 
@@ -44,17 +44,17 @@ the copy outside the theme folder.
 <details>
 <summary>Install manually and keep your current desktop</summary>
 
-Download the [v1.2.1 theme archive](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.2.1/spacedock-dark-1.2.1.tar.gz)
-and its [SHA-256 checksum](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.2.1/spacedock-dark-1.2.1.tar.gz.sha256).
+Download the [v1.2.2 theme archive](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.2.2/spacedock-dark-1.2.2.tar.gz)
+and its [SHA-256 checksum](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.2.2/spacedock-dark-1.2.2.tar.gz.sha256).
 Run these commands in the download directory to verify and extract the theme
 into a new folder.
 
 ```sh
 dest="$HOME/.config/omarchy/themes/spacedock-dark"
-sha256sum -c spacedock-dark-1.2.1.tar.gz.sha256 &&
+sha256sum -c spacedock-dark-1.2.2.tar.gz.sha256 &&
   mkdir -p "$HOME/.config/omarchy/themes" &&
   mkdir "$dest" &&
-  tar -xzf spacedock-dark-1.2.1.tar.gz --strip-components=1 -C "$dest"
+  tar -xzf spacedock-dark-1.2.2.tar.gz --strip-components=1 -C "$dest"
 ```
 
 From a source checkout, you can also copy the runtime files directly.
@@ -239,17 +239,20 @@ The installer leaves idle timers and the screensaver toggle alone.
 #### About logo
 
 <p align="center">
-  <img src="docs/about.webp" width="357" alt="A glint crosses a ringed planet and the Omarchy wordmark below it.">
+  <img src="docs/about.webp" width="357" alt="A glint sweeps across a ringed planet, the Omarchy wordmark and a smaller Spacedock signature.">
 </p>
 
-The [planet and Omarchy lettering](extras/branding/about.txt) share the same
-dot pattern. Omarchy's built-in highlight sweeps across both. To install or
-update just this logo and see it in About, run
+The [About logo](extras/branding/about.txt) pairs a dotted Omarchy wordmark
+with a smaller Spacedock signature between two stars. To install or update
+just the logo and see it in About, run
 
 ```sh
 ~/.config/omarchy/themes/spacedock-dark/extras/install about
 omarchy launch about
 ```
+
+The [lettering archive](artwork/wordmarks) keeps five early designs and
+the three-color palette behind their coral stripe.
 
 ### Install everything or undo
 

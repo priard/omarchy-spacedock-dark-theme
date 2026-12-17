@@ -3,9 +3,16 @@
 Spacedock uses semantic versioning. The version in [VERSION](VERSION)
 matches the Git tag without its leading `v`.
 
+## 1.2.2 — 2026-12-17
+
+- Set **Spacedock** between two stars beneath **Omarchy** in About.
+  The animated logo still fits the same 43 columns and 23 rows.
+- Saved the [early lettering studies](artwork/wordmarks) and their
+  three-color palette separately from the installed theme.
+
 ## 1.2.1 — 2026-12-17
 
-- Added the Omarchy wordmark beneath the ringed planet in [About](docs/about.webp).
+- Added the Omarchy wordmark beneath the ringed planet in About.
   The logo keeps its 43-column width and uses Omarchy's native highlight.
 - After updating the theme, run `~/.config/omarchy/themes/spacedock-dark/extras/install about`
   to refresh just the logo.
