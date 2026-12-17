@@ -89,6 +89,14 @@ run all
 cmp "$clip" "$video"
 cmp "$design" extras/lock/Spacedock-Horizon.qml
 cmp "$about" extras/branding/about.txt
+# Omarchy skips the highlight if a glyph occupies more than one cell.
+(
+  export LC_ALL=C.UTF-8
+  source omarchy-branding-about-animation
+  sheen_build "$about" 3 3 "${ESC}[32m" 43
+  (( SHEEN_ROWS <= 26 && ${#SHEEN_FRAMES[@]} > 1 ))
+)
+echo "Verified the About logo fits and animates in 43 columns"
 cmp "$saver" extras/branding/orbital.txt
 DESIGN=my-spacedock-horizon reject remove
 test -e "$design"

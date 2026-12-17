@@ -5,7 +5,7 @@ midnight blue windows with warm amber borders, turquoise highlights and two
 illustrated worlds. Start on the rings of Horizon, launch from Liftoff or leave
 Drift moving in the background.
 
-[Install](#install) · [Colors and syntax](#colors-and-syntax) · [Wallpapers](#wallpapers) · [Motion](#motion) · [Unlock](#unlock-into-horizon) · [Screensavers](#screensavers-and-about) · [Release notes](https://github.com/priard/omarchy-spacedock-dark-theme/releases/tag/v1.2.0)
+[Install](#install) · [Colors and syntax](#colors-and-syntax) · [Wallpapers](#wallpapers) · [Motion](#motion) · [Unlock](#unlock-into-horizon) · [Screensavers](#screensavers-and-about) · [Release notes](https://github.com/priard/omarchy-spacedock-dark-theme/releases/tag/v1.2.1)
 
 ![A 32:9 desktop with Neovim, Horizon, Foot and the Spacedock plugin](docs/desktop.webp)
 
@@ -44,17 +44,17 @@ the copy outside the theme folder.
 <details>
 <summary>Install manually and keep your current desktop</summary>
 
-Download the [v1.2.0 theme archive](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.2.0/spacedock-dark-1.2.0.tar.gz)
-and its [SHA-256 checksum](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.2.0/spacedock-dark-1.2.0.tar.gz.sha256).
+Download the [v1.2.1 theme archive](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.2.1/spacedock-dark-1.2.1.tar.gz)
+and its [SHA-256 checksum](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.2.1/spacedock-dark-1.2.1.tar.gz.sha256).
 Run these commands in the download directory to verify and extract the theme
 into a new folder.
 
 ```sh
 dest="$HOME/.config/omarchy/themes/spacedock-dark"
-sha256sum -c spacedock-dark-1.2.0.tar.gz.sha256 &&
+sha256sum -c spacedock-dark-1.2.1.tar.gz.sha256 &&
   mkdir -p "$HOME/.config/omarchy/themes" &&
   mkdir "$dest" &&
-  tar -xzf spacedock-dark-1.2.0.tar.gz --strip-components=1 -C "$dest"
+  tar -xzf spacedock-dark-1.2.1.tar.gz --strip-components=1 -C "$dest"
 ```
 
 From a source checkout, you can also copy the runtime files directly.
@@ -216,14 +216,12 @@ The preview plays without locking the session. Press Escape to close it.
 ![Four screensaver previews. Orbital and Liftoff above Singularity and the Spacedock wordmark.](docs/screensavers.png)
 
 Run a preview, then install the artwork you like. Replace `orbital` with
-`liftoff`, `singularity` or `spacedock` to choose another. The last line adds
-the [ringed planet](extras/branding/about.txt) to About.
+`liftoff`, `singularity` or `spacedock` to choose another.
 
 ```sh
 cd ~/.config/omarchy/themes/spacedock-dark/extras
 ./install preview orbital
 ./install screensaver orbital
-./install about
 ```
 
 | Artwork | Preview effect |
@@ -237,6 +235,21 @@ The preview pairs each drawing with one effect. During idle time the
 [Omarchy screensaver](https://github.com/omacom/omarchy-screensaver)
 uses the selected drawing and chooses its own effects and colors.
 The installer leaves idle timers and the screensaver toggle alone.
+
+#### About logo
+
+<p align="center">
+  <img src="docs/about.webp" width="357" alt="A glint crosses a ringed planet and the Omarchy wordmark below it.">
+</p>
+
+The [planet and Omarchy lettering](extras/branding/about.txt) share the same
+dot pattern. Omarchy's built-in highlight sweeps across both. To install or
+update just this logo and see it in About, run
+
+```sh
+~/.config/omarchy/themes/spacedock-dark/extras/install about
+omarchy launch about
+```
 
 ### Install everything or undo
 

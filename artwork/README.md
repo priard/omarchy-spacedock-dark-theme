@@ -64,8 +64,9 @@ The desktop preview is saved to `build/desktop.png`.
 
 The extras check stages the theme with Omarchy in a temporary home. It
 decodes the unlock, compares its last frame with Horizon, renders each
-screensaver headlessly and exercises installation, rollback and theme
-switching. It uses a stand-in for Lock Explorer IPC to keep the current
+screensaver headlessly and checks that Omarchy can animate the About logo
+in 43 columns. It exercises installation, rollback and theme switching
+using a stand-in for Lock Explorer IPC to keep the current
 session untouched. Run it on Omarchy with Qt Multimedia installed.
 
 ## Desktop previews

@@ -3,6 +3,13 @@
 Spacedock uses semantic versioning. The version in [VERSION](VERSION)
 matches the Git tag without its leading `v`.
 
+## 1.2.1 — 2026-12-17
+
+- Added the Omarchy wordmark beneath the ringed planet in [About](docs/about.webp).
+  The logo keeps its 43-column width and uses Omarchy's native highlight.
+- After updating the theme, run `~/.config/omarchy/themes/spacedock-dark/extras/install about`
+  to refresh just the logo.
+
 ## 1.2.0 — 2026-12-17
 
 - Added **Spacedock Horizon** for Lock Explorer. A two-second silent
