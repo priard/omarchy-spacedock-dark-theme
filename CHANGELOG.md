@@ -3,6 +3,17 @@
 Spacedock uses semantic versioning. The version in [VERSION](VERSION)
 matches the Git tag without its leading `v`.
 
+## 1.1.0 — 2026-12-17
+
+- Renamed the theme to **Spacedock Dark**. New installs use `spacedock-dark`.
+  Existing `spacedock` installations keep their settings and wallpapers.
+- Added a [theme picker cover](preview.png) with the Horizon planet,
+  palette samples and the Spacedock dock.
+- Rebuilt the desktop previews with eight populated workspaces, folded app
+  stacks, running indicators, a folder, Tailscale and Trash.
+- Added checks for the picker artwork and the login intro with global
+  playback enabled and disabled. The Horizon clip and still are unchanged.
+
 ## 1.0.0 — 2026-12-17
 
 First release of Spacedock Omarchy Theme, tested on Omarchy 4.6.1.

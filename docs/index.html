@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spacedock Omarchy Theme</title>
+  <title>Spacedock Dark for Omarchy</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -43,6 +43,7 @@
     main:has(#desktop:checked) .desktop,
     main:has(#editor:checked) .editor,
     main:has(#palette:checked) .palette,
+    main:has(#picker:checked) .picker,
     main:has(#wallpapers:checked) .wallpapers { display: block }
     figcaption, p {
       font-size: 13px;
@@ -65,11 +66,12 @@
 </head>
 <body>
   <main>
-    <img src="cover.webp" alt="Spacedock Omarchy Theme" width="2400" style="aspect-ratio: 2">
+    <img src="cover.webp" alt="Spacedock Dark for Omarchy" width="2400" style="aspect-ratio: 2">
     <fieldset aria-label="Preview">
       <label><input id="desktop" type="radio" name="view" checked>Desktop</label>
       <label><input id="editor" type="radio" name="view">Syntax</label>
       <label><input id="palette" type="radio" name="view">Palette</label>
+      <label><input id="picker" type="radio" name="view">Picker</label>
       <label><input id="wallpapers" type="radio" name="view">Wallpapers</label>
     </fieldset>
     <figure class="desktop">
@@ -83,6 +85,10 @@
     <figure class="palette">
       <img src="palette.png" alt="Sixteen ANSI colors, five surface and accent swatches, window borders and nine Papercraft icons.">
       <figcaption>Rows 00–07 and 08–15 show normal and bright terminal colors. The text contrast on the base surface is 13.7 to 1.</figcaption>
+    </figure>
+    <figure class="picker">
+      <img src="../preview.png" alt="Spacedock Dark with its ringed planet, color swatches and eight workspaces in the dock.">
+      <figcaption>Press Ctrl + Shift + Super + Space in Omarchy to find this cover in the theme picker.</figcaption>
     </figure>
     <section class="wallpapers" aria-label="Compare wallpaper framing">
       <fieldset aria-label="Screen aspect ratio">

@@ -11,11 +11,36 @@ still=backgrounds/1-horizon.webp
 
 # Omarchy 4.6.1 asks ImageMagick for image statistics on every regular file.
 # Give it a decoded poster so it does not try to transcode the whole loop.
-mkdir -p "$work/spacedock/backgrounds"
-cp colors.toml "$work/spacedock"
-cp backgrounds/*.webp "$work/spacedock/backgrounds"
-ffmpeg -v error -i "$loop" -frames:v 1 "$work/spacedock/backgrounds/4-drift.png"
-omarchy agent look theme "$work/spacedock" --out "$PWD/build/desktop.png"
+mkdir -p "$work/spacedock-dark/backgrounds"
+cp colors.toml preview.png "$work/spacedock-dark"
+cp backgrounds/*.webp "$work/spacedock-dark/backgrounds"
+ffmpeg -v error -i "$loop" -frames:v 1 "$work/spacedock-dark/backgrounds/4-drift.png"
+omarchy agent look theme "$work/spacedock-dark" --out "$PWD/build/desktop.png"
+
+# Exercise the installed switcher and boot resolver in a temporary profile.
+# Keep both the user's theme selection and the global intro toggle untouched.
+[[ $(magick identify -ping -format %wx%h preview.png) == 1536x864 ]]
+(
+  export HOME="$work/profile" XDG_CACHE_HOME="$work/cache" OMARCHY_PATH="$work/omarchy"
+  state="$HOME/.local/state/omarchy"
+  mkdir -p "$HOME/.config/omarchy/themes" "$state/current" "$state/toggles" "$OMARCHY_PATH"/{bin,themes}
+  ln -s "$work/spacedock-dark" "$HOME/.config/omarchy/themes/spacedock-dark"
+  echo spacedock-dark > "$state/current/theme.name"
+  omarchy-theme-switcher --print-rows > "$work/rows"
+  cover="$XDG_CACHE_HOME/omarchy/theme-selector/previews/spacedock-dark.png"
+  grep -Fq "$cover" "$work/rows"
+  [[ $cover -ef "$work/spacedock-dark/preview.png" ]]
+
+  # Model a session with Hyprland animations on, even on a headless runner.
+  printf '%s\n' '#!/bin/sh' 'echo "{\"bool\":true}"' > "$OMARCHY_PATH/bin/hyprctl"
+  chmod +x "$OMARCHY_PATH/bin/hyprctl"
+  export PATH="$OMARCHY_PATH/bin:$PATH"
+  ln -s "$PWD/$still" "$state/current/background"
+  [[ $(omarchy-theme-bg-boot-intro --resolve-startup) == "$(realpath "$intro")" ]]
+  touch "$state/toggles/background-intros-off"
+  [[ -z $(omarchy-theme-bg-boot-intro --resolve-startup) ]]
+  echo 'Picker cover and login intro settings verified'
+)
 
 # Measure the resolved palette that Omarchy sends to applications.
 omarchy-theme-color --file colors.toml --all | gawk '

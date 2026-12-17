@@ -1,58 +1,62 @@
-![Spacedock Omarchy Theme. A rocket rises over the mesas beneath a golden crescent.](docs/cover.webp)
+![Spacedock Dark for Omarchy. A rocket rises over the mesas beneath a golden crescent.](docs/cover.webp)
 
-**Spacedock** is a dark Omarchy theme drawn from the Spacedock film. It pairs
+**Spacedock Dark** is an Omarchy theme drawn from the Spacedock film. It pairs
 midnight blue windows with warm amber borders, turquoise highlights and two
 illustrated worlds. Start on the rings of Horizon, launch from Liftoff or leave
 Drift moving in the background.
 
-[Install](#install) · [Colors and syntax](#colors-and-syntax) · [Wallpapers](#wallpapers) · [Motion](#motion) · [Release notes](https://github.com/priard/omarchy-spacedock-theme/releases/tag/v1.0.0)
+[Install](#install) · [Colors and syntax](#colors-and-syntax) · [Wallpapers](#wallpapers) · [Motion](#motion) · [Release notes](https://github.com/priard/omarchy-spacedock-dark-theme/releases/tag/v1.1.0)
 
 ![A 32:9 desktop with Neovim, Horizon, Foot and the Spacedock plugin](docs/desktop.webp)
 
 ## Install
 
 Tested on Omarchy 4.6.1. The installer applies the theme immediately. If you
-already have a local theme named `spacedock`, back up any edits first.
+already have a local theme named `spacedock-dark`, back up any edits first.
 Omarchy replaces that directory during installation.
 
 ```sh
-omarchy theme install https://github.com/priard/omarchy-spacedock-theme.git
+omarchy theme install https://github.com/priard/omarchy-spacedock-dark-theme.git
 ```
 
-The [Spacedock plugin](https://github.com/priard/spacedock) adds the dock
-shown in the previews. The theme works on its own.
+Press **Ctrl + Shift + Super + Space** to find **Spacedock Dark** by its
+[planet cover](preview.png). If you installed v1.0.0 as `spacedock`, the new
+name lets you keep both installations while you move any changes over.
+
+The optional [Spacedock plugin](https://github.com/priard/spacedock) adds the
+dock shown in the previews. The theme works on its own.
 
 <details>
 <summary>Install manually and keep your current desktop</summary>
 
-Download the [v1.0.0 theme archive](https://github.com/priard/omarchy-spacedock-theme/releases/download/v1.0.0/spacedock-1.0.0.tar.gz)
-and its [SHA-256 checksum](https://github.com/priard/omarchy-spacedock-theme/releases/download/v1.0.0/spacedock-1.0.0.tar.gz.sha256).
+Download the [v1.1.0 theme archive](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.1.0/spacedock-dark-1.1.0.tar.gz)
+and its [SHA-256 checksum](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.1.0/spacedock-dark-1.1.0.tar.gz.sha256).
 Run these commands in the download directory to verify and extract the theme
 into a new folder.
 
 ```sh
-dest="$HOME/.config/omarchy/themes/spacedock"
-sha256sum -c spacedock-1.0.0.tar.gz.sha256 &&
+dest="$HOME/.config/omarchy/themes/spacedock-dark"
+sha256sum -c spacedock-dark-1.1.0.tar.gz.sha256 &&
   mkdir -p "$HOME/.config/omarchy/themes" &&
   mkdir "$dest" &&
-  tar -xzf spacedock-1.0.0.tar.gz --strip-components=1 -C "$dest"
+  tar -xzf spacedock-dark-1.1.0.tar.gz --strip-components=1 -C "$dest"
 ```
 
 From a source checkout, you can also copy the runtime files directly.
 
 ```sh
-dest="$HOME/.config/omarchy/themes/spacedock"
+dest="$HOME/.config/omarchy/themes/spacedock-dark"
 mkdir -p "$HOME/.config/omarchy/themes"
-mkdir "$dest" && cp -R colors.toml backgrounds "$dest/"
+mkdir "$dest" && cp -R colors.toml preview.png backgrounds "$dest/"
 ```
 
-When ready, select **Spacedock** in the theme picker or run `omarchy theme set spacedock`.
+When ready, select **Spacedock Dark** in the theme picker or run `omarchy theme set spacedock-dark`.
 
 </details>
 
 ## Colors and syntax
 
-![Spacedock colors with ANSI slots, surface colors, focused and inactive borders and Papercraft icons](docs/palette.png)
+![Spacedock Dark colors with ANSI slots, surface colors, focused and inactive borders and Papercraft icons](docs/palette.png)
 
 The focused window picks up a coral-to-gold gradient from the rocket plume.
 An inactive window has a translucent blue edge. The [palette](colors.toml)
@@ -86,16 +90,20 @@ the 16:10 composition from a checkout, run
 ![Horizon pulls back from the planet and holds on the final wallpaper](docs/arrival.webp)
 
 **[Horizon](backgrounds/intros/1-horizon.mp4)** opens close to the planet
-and settles on the default still after 4.5 seconds. To see the intro at the
-next login, keep the installed Horizon selected and enable background intros
-globally. Hyprland animations must also be on.
+and slows to a stop. At the end of the 4.5-second clip, Omarchy's wallpaper
+engine hands the desktop back to the matching still. The login intro runs
+once per session, after sign-in.
+
+With Spacedock Dark active, select Horizon and enable background intros for
+all themes. Hyprland animations must also be on.
 
 ```sh
-omarchy theme bg intro enable
 omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/1-horizon.webp
+omarchy theme bg intro enable
 ```
 
-To replay the intro over Horizon at any time, run
+Use `omarchy theme bg intro disable` to turn login intros off again.
+To replay the clip over Horizon without changing the global setting, run
 
 ```sh
 owe intro --start first-frame ~/.local/state/omarchy/current/theme/backgrounds/intros/1-horizon.mp4
