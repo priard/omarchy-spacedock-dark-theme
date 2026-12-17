@@ -3,8 +3,8 @@
 set -euo pipefail
 target=${1:-all}
 case "$target" in
-  all|paintings|stills|intro|loop) ;;
-  *) echo "Usage: $0 [all|paintings|stills|intro|loop]" >&2; exit 1 ;;
+  all|paintings|stills|intro|loop|unlock) ;;
+  *) echo "Usage: $0 [all|paintings|stills|intro|loop|unlock]" >&2; exit 1 ;;
 esac
 mkdir -p build backgrounds/intros editions/{16x9,16x10}
 
@@ -60,6 +60,12 @@ if [[ $target == intro || $target == all ]]; then
   encode intro 5120x1440 60 270 backgrounds/intros/1-horizon \
     -c:v hevc_nvenc -pix_fmt p010le -tag:v hvc1 -profile:v main10 -preset p6 \
     -rc vbr -cq 16 -b:v 0 -g 90 -bf 3 -spatial-aq 1
+fi
+
+if [[ $target == unlock || $target == all ]]; then
+  mkdir -p extras/lock
+  encode unlock 3840x1080 60 120 extras/lock/spacedock-horizon \
+    -c:v libx264 -pix_fmt yuv420p -preset slow -crf 15 -g 60 -threads 14
 fi
 
 if [[ $target == loop || $target == all ]]; then

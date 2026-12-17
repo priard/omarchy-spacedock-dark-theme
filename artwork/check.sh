@@ -12,7 +12,7 @@ still=backgrounds/1-horizon.webp
 # Omarchy 4.6.1 asks ImageMagick for image statistics on every regular file.
 # Give it a decoded poster so it does not try to transcode the whole loop.
 mkdir -p "$work/spacedock-dark/backgrounds"
-cp colors.toml preview.png "$work/spacedock-dark"
+cp colors.toml shell.toml keyboard.rgb preview.png "$work/spacedock-dark"
 cp backgrounds/*.webp "$work/spacedock-dark/backgrounds"
 ffmpeg -v error -i "$loop" -frames:v 1 "$work/spacedock-dark/backgrounds/4-drift.png"
 omarchy agent look theme "$work/spacedock-dark" --out "$PWD/build/desktop.png"

@@ -5,7 +5,7 @@ midnight blue windows with warm amber borders, turquoise highlights and two
 illustrated worlds. Start on the rings of Horizon, launch from Liftoff or leave
 Drift moving in the background.
 
-[Install](#install) · [Colors and syntax](#colors-and-syntax) · [Wallpapers](#wallpapers) · [Motion](#motion) · [Release notes](https://github.com/priard/omarchy-spacedock-dark-theme/releases/tag/v1.1.0)
+[Install](#install) · [Colors and syntax](#colors-and-syntax) · [Wallpapers](#wallpapers) · [Motion](#motion) · [Unlock](#unlock-into-horizon) · [Screensavers](#screensavers-and-about) · [Release notes](https://github.com/priard/omarchy-spacedock-dark-theme/releases/tag/v1.2.0)
 
 ![A 32:9 desktop with Neovim, Horizon, Foot and the Spacedock plugin](docs/desktop.webp)
 
@@ -27,19 +27,34 @@ The optional [Spacedock plugin](https://github.com/priard/spacedock) adds the
 dock shown in the previews. The theme works on its own.
 
 <details>
+<summary>Update an existing Git install and keep the current wallpaper</summary>
+
+With Spacedock Dark active, pull the new files and refresh the palette.
+
+```sh
+git -C ~/.config/omarchy/themes/spacedock-dark pull --ff-only &&
+  omarchy theme refresh
+```
+
+If you use an optional extra, run its install command again to update
+the copy outside the theme folder.
+
+</details>
+
+<details>
 <summary>Install manually and keep your current desktop</summary>
 
-Download the [v1.1.0 theme archive](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.1.0/spacedock-dark-1.1.0.tar.gz)
-and its [SHA-256 checksum](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.1.0/spacedock-dark-1.1.0.tar.gz.sha256).
+Download the [v1.2.0 theme archive](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.2.0/spacedock-dark-1.2.0.tar.gz)
+and its [SHA-256 checksum](https://github.com/priard/omarchy-spacedock-dark-theme/releases/download/v1.2.0/spacedock-dark-1.2.0.tar.gz.sha256).
 Run these commands in the download directory to verify and extract the theme
 into a new folder.
 
 ```sh
 dest="$HOME/.config/omarchy/themes/spacedock-dark"
-sha256sum -c spacedock-dark-1.1.0.tar.gz.sha256 &&
+sha256sum -c spacedock-dark-1.2.0.tar.gz.sha256 &&
   mkdir -p "$HOME/.config/omarchy/themes" &&
   mkdir "$dest" &&
-  tar -xzf spacedock-dark-1.1.0.tar.gz --strip-components=1 -C "$dest"
+  tar -xzf spacedock-dark-1.2.0.tar.gz --strip-components=1 -C "$dest"
 ```
 
 From a source checkout, you can also copy the runtime files directly.
@@ -47,12 +62,14 @@ From a source checkout, you can also copy the runtime files directly.
 ```sh
 dest="$HOME/.config/omarchy/themes/spacedock-dark"
 mkdir -p "$HOME/.config/omarchy/themes"
-mkdir "$dest" && cp -R colors.toml preview.png backgrounds "$dest/"
+mkdir "$dest" && cp -R colors.toml shell.toml keyboard.rgb preview.png backgrounds extras "$dest/"
 ```
 
 When ready, select **Spacedock Dark** in the theme picker or run `omarchy theme set spacedock-dark`.
 
 </details>
+
+[Add the two-second unlock animation](#unlock-into-horizon) or [choose a screensaver](#screensavers-and-about). Both are optional.
 
 ## Colors and syntax
 
@@ -119,5 +136,130 @@ omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/4-drift.mp
 
 Both videos use 10-bit HEVC. Horizon runs at 5120 × 1440 and 60 fps.
 Drift runs at 3840 × 1080 and 30 fps.
+
+## Optional extras
+
+The base theme works on its own. Its [shell colors](shell.toml) cover the bar,
+menus, launcher, notifications, password prompts and standard lock screen.
+Omarchy also picks up the coral boot and login accent, cream prompt text
+and [keyboard color](keyboard.rgb) on supported hardware.
+Installing the theme leaves your lock design, screensaver and About logo alone.
+
+### Unlock into Horizon
+
+![A clock and password field fade away as the camera pulls back to reveal the rings of Horizon.](docs/unlock.webp)
+
+**Spacedock Horizon** holds on the sunlit limb of the planet while locked.
+After authentication, a silent two-second shot pulls back to the exact camera
+position of [Horizon](backgrounds/1-horizon.webp). The separate 4.5-second
+login intro and its global switch stay independent.
+
+Use [Lock Explorer](https://github.com/SirJul1337/omarchy-lock-explorer)
+with Qt Multimedia. If both are already running, skip the setup below.
+
+<details>
+<summary>First time using Lock Explorer?</summary>
+
+Lock Explorer takes over the lock screen from Omarchy. Review the plugin
+before enabling it. For a fresh install, run
+
+```sh
+omarchy pkg add qt6-multimedia qt6-multimedia-ffmpeg
+omarchy plugin add https://github.com/SirJul1337/omarchy-lock-explorer.git --enable
+```
+
+If you added Qt Multimedia to an already running plugin, run
+`omarchy restart shell` once. Tested with Lock Explorer 2.1.0.
+The branding options below work without this plugin.
+
+</details>
+
+With **Spacedock Dark** and **Horizon** selected, add the design.
+
+```sh
+~/.config/omarchy/themes/spacedock-dark/extras/install unlock
+```
+
+Pick **Spacedock Horizon** in Lock Explorer or run
+
+```sh
+omarchy-shell lock setDesign my-spacedock-horizon
+```
+
+To preview the design before selecting it, run
+`~/.config/omarchy/themes/spacedock-dark/extras/install preview unlock`.
+The preview plays without locking the session. Press Escape to close it.
+
+[32:9 lock screen](docs/unlock-wide.webp) · [Original clip](extras/lock/spacedock-horizon.mp4)
+
+<details>
+<summary>Wallpaper, theme switching and motion settings</summary>
+
+- If you use another wallpaper, the final shot will lead back to that wallpaper.
+  For a continuous view, select Horizon with
+  `omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/1-horizon.webp`.
+  Leave **Unlock video ends as your wallpaper** off to keep your chosen background.
+- To remember a design for each theme, turn on **Design follows the theme**
+  in Lock Explorer before selecting a design. A theme with no saved choice
+  keeps the current design until you pick one for it.
+- Lock Explorer handles authentication, motion preferences and playback.
+  **Reduce motion** can skip the animation. The clip plays at normal speed
+  with **Clip speed** set to 1×.
+- The [design](extras/lock/Spacedock-Horizon.qml) uses the plugin's built-in
+  clip player, clock and password field. The installer copies it and its video
+  to your Omarchy `lock-designs` and `lock-videos` directories.
+
+</details>
+
+### Screensavers and About
+
+![Four screensaver previews. Orbital and Liftoff above Singularity and the Spacedock wordmark.](docs/screensavers.png)
+
+Run a preview, then install the artwork you like. Replace `orbital` with
+`liftoff`, `singularity` or `spacedock` to choose another. The last line adds
+the [ringed planet](extras/branding/about.txt) to About.
+
+```sh
+cd ~/.config/omarchy/themes/spacedock-dark/extras
+./install preview orbital
+./install screensaver orbital
+./install about
+```
+
+| Artwork | Preview effect |
+| --- | --- |
+| [Orbital](extras/branding/orbital.txt) | Characters fly in from four sides to draw the planet and rings. |
+| [Liftoff](extras/branding/liftoff.txt) | Fireworks trace a rocket under a crescent moon. |
+| [Singularity](extras/branding/singularity.txt) | Characters collapse into a black hole and scatter. |
+| [Spacedock](extras/branding/spacedock.txt) | Light beams sweep across the wordmark. |
+
+The preview pairs each drawing with one effect. During idle time the
+[Omarchy screensaver](https://github.com/omacom/omarchy-screensaver)
+uses the selected drawing and chooses its own effects and colors.
+The installer leaves idle timers and the screensaver toggle alone.
+
+### Install everything or undo
+
+With Lock Explorer ready, `~/.config/omarchy/themes/spacedock-dark/extras/install all`
+adds the unlock design, Orbital and the About logo. Select **Spacedock Horizon**
+in Lock Explorer when you want to use it.
+
+To remove the extras, choose a different lock design first. Run these commands
+before deleting the theme directory.
+
+```sh
+cd ~/.config/omarchy/themes/spacedock-dark/extras
+./install status
+./install remove
+```
+
+Use `./install remove unlock`, `./install remove screensaver` or
+`./install remove about` to remove one component. The plugin stays installed.
+
+The branding options install a [theme switch hook](extras/branding-hook).
+It saves the previous files under `~/.local/state/omarchy/spacedock-dark/`
+and restores them when you leave Spacedock Dark. Removing both branding
+options removes the hook. If you edit an active branding file, the helper
+keeps it and reports where to find the saved copy.
 
 [Artwork and verification](artwork/README.md) · [Version](VERSION) · [Changelog](CHANGELOG.md)

@@ -3,6 +3,18 @@
 Spacedock uses semantic versioning. The version in [VERSION](VERSION)
 matches the Git tag without its leading `v`.
 
+## 1.2.0 — 2026-12-17
+
+- Added **Spacedock Horizon** for Lock Explorer. A two-second silent
+  animation starts on the planet's sunlit edge and lands on the Horizon still.
+  The existing login intro keeps its original timing.
+- Added four optional screensaver drawings, a planet logo for About and
+  a reversible theme switch hook that restores the previous branding.
+- Styled the bar, menus, launcher, notifications, password prompts and
+  lock field. Supported keyboards pick up the coral login accent.
+- Added [unlock and screensaver previews](docs/index.html) and tests
+  for the animation, native theme staging and extras installer.
+
 ## 1.1.0 — 2026-12-17
 
 - Renamed the theme to **Spacedock Dark**. New installs use `spacedock-dark`.

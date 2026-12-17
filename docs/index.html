@@ -44,6 +44,8 @@
     main:has(#editor:checked) .editor,
     main:has(#palette:checked) .palette,
     main:has(#picker:checked) .picker,
+    main:has(#unlock:checked) .unlock,
+    main:has(#screensavers:checked) .screensavers,
     main:has(#wallpapers:checked) .wallpapers { display: block }
     figcaption, p {
       font-size: 13px;
@@ -59,6 +61,9 @@
     section:has(#wide:checked) .frames { --ratio: 21 / 9 }
     section:has(#standard:checked) .frames { --ratio: 16 / 9 }
     section:has(#tall:checked) .frames { --ratio: 16 / 10 }
+    @media (max-width: 700px) {
+      main > fieldset label { flex: 1 1 22% }
+    }
     @media (min-width: 640px) {
       section:has(#standard:checked, #tall:checked) .frames { grid-template-columns: repeat(2, 1fr) }
     }
@@ -73,6 +78,8 @@
       <label><input id="palette" type="radio" name="view">Palette</label>
       <label><input id="picker" type="radio" name="view">Picker</label>
       <label><input id="wallpapers" type="radio" name="view">Wallpapers</label>
+      <label><input id="unlock" type="radio" name="view">Unlock</label>
+      <label><input id="screensavers" type="radio" name="view">Screensavers</label>
     </fieldset>
     <figure class="desktop">
       <img src="desktop.webp" alt="Neovim and Foot on either side of the rings, with Spacedock below.">
@@ -89,6 +96,17 @@
     <figure class="picker">
       <img src="../preview.png" alt="Spacedock Dark with its ringed planet, color swatches and eight workspaces in the dock.">
       <figcaption>Press Ctrl + Shift + Super + Space in Omarchy to find this cover in the theme picker.</figcaption>
+    </figure>
+    <figure class="unlock">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="unlock-wide.webp">
+        <img src="unlock.webp" alt="The lock screen pulls back from a sunlit planet into the Horizon wallpaper.">
+      </picture>
+      <figcaption>Spacedock Horizon holds the first frame while locked. The two-second animation plays after authentication with Lock Explorer. <a href="unlock-wide.webp">View the 32:9 lock screen</a>.</figcaption>
+    </figure>
+    <figure class="screensavers">
+      <img src="screensavers.png" alt="Four terminal drawings of a planet, a rocket, a black hole and the Spacedock wordmark.">
+      <figcaption>Orbital, Liftoff, Singularity and Spacedock in the native Omarchy screensaver. Each preview uses a different effect.</figcaption>
     </figure>
     <section class="wallpapers" aria-label="Compare wallpaper framing">
       <fieldset aria-label="Screen aspect ratio">

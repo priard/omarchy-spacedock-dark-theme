@@ -14,6 +14,7 @@ struct Camera {
   bool loop;
   double phase, pull, turns, roll, radius;
   P centre, drift;
+  double moonSpread = 0;
 
   Camera(bool repeat, double seconds) : loop(repeat) {
     // All loop channels are periodic. The intro has zero velocity and
@@ -35,6 +36,23 @@ struct Camera {
     }
   }
   double tilt() const { return .185 + .044 * pull + .007 * sin(phase); }
+
+  // The clock needs dark sky above the limb while the lock is idle.
+  // Begin at rest, accelerate briefly, then coast into Horizon's exact pose.
+  static Camera unlock(double seconds) {
+    Camera c(false, settle);
+    double t = unit(seconds / 1.94);
+    c.pull = pow(1 - t, 4) * (1 + 4 * t);
+    c.centre = P(275 * c.pull, 1073 * c.pull);
+    c.radius = 386 + 864 * c.pull;
+    c.roll -= .127 * c.pull;
+    c.phase = -2.72 * c.pull;
+    c.turns = c.phase / tau;
+    c.drift = P(-278 * c.pull, -208 * c.pull);
+    // Keep the side moons outside the 21:9 lock crop, inside the 32:9 sky.
+    c.moonSpread = 285 * c.pull;
+    return c;
+  }
   P nearMoon() const { return P(-658 + .67 * drift.x(), .88 * drift.y()); }
   double moonRadius() const { return 76 + 6 * cos(phase); }
 
@@ -354,8 +372,8 @@ public:
       streak(p, (.69 - c.pull) * 2.1, -870, -139, 689);
       streak(p, (.23 - c.pull) * 6.8, 872, -153, 628);
     }
-    moon(p, cold, P(-1110, -221) + c.drift * .52, 45);
-    moon(p, warm, P(1490, 162) + c.drift * .85, 76);
+    moon(p, cold, P(-1110 - c.moonSpread, -221) + c.drift * .52, 45);
+    moon(p, warm, P(1490 + c.moonSpread, 162) + c.drift * .85, 76);
     p.end();
     planet(frame, c, clouds, rings);
     p.begin(&frame);
@@ -381,24 +399,28 @@ int main(int argc, char **argv) {
     return margin < 40;
   }
   if (argc != 5) {
-    fprintf(stderr, "usage: horizon intro|loop height fps frames (BGRA stream)\n"
-                    "       horizon intro|loop height 0 seconds (PNG still)\n");
+    fprintf(stderr, "usage: horizon intro|loop|unlock height fps frames (BGRA stream)\n"
+                    "       horizon intro|loop|unlock height 0 seconds (PNG still)\n");
     return 1;
   }
   bool loop = QString(argv[1]) == "loop";
+  bool unlock = QString(argv[1]) == "unlock";
+  auto camera = [=](double seconds) {
+    return unlock ? Camera::unlock(seconds) : Camera(loop, seconds);
+  };
   int h = atoi(argv[2]), fps = atoi(argv[3]);
-  if ((!loop && QString(argv[1]) != "intro") || h <= 0 || h % 9 || fps < 0)
+  if ((!loop && !unlock && QString(argv[1]) != "intro") || h <= 0 || h % 9 || fps < 0)
     return 1;
   Scene scene;
   if (!fps) {
     QFile f;
     if (!f.open(stdout, QIODevice::WriteOnly))
       return 1;
-    return !scene.render(h, Camera(loop, atof(argv[4]))).save(&f, "PNG");
+    return !scene.render(h, camera(atof(argv[4]))).save(&f, "PNG");
   }
   int count = atoi(argv[4]);
   for (int i = 0; i < count; i++) {
-    QImage im = scene.render(h, Camera(loop, i / double(fps)));
+    QImage im = scene.render(h, camera(i / double(fps)));
     if (fwrite(im.bits(), 1, im.sizeInBytes(), stdout) != size_t(im.sizeInBytes()))
       return 1;
     if (i % fps == 0)

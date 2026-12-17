@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# An optional theme-set hook. All art and backups are local snapshots.
+set -euo pipefail
+umask 077
+state=$HOME/.local/state/omarchy/spacedock-dark
+branding=$HOME/.config/omarchy/branding
+[[ -d $state ]] || exit 0
+exec 8>"$state/branding.lock"
+flock 8
+replace() {
+  local tmp
+  tmp=$(mktemp "$2.XXXXXXXX")
+  cp -p "$1" "$tmp"
+  mv -T "$tmp" "$2"
+}
+
+# Read the committed name, even when two theme-set callbacks arrive out of order.
+theme=$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null || true)
+mkdir -p "$branding"
+
+status=0
+for name in about screensaver; do
+  dir=$state/$name
+  [[ -d $dir ]] || continue
+  dest=$branding/$name.txt
+  if [[ -L $dest || ( -e $dest && ! -f $dest ) ]]; then
+    echo "Refusing to replace $dest" >&2
+    status=1
+    continue
+  fi
+  if [[ -f $dir/active ]]; then
+    if ! cmp -s "$dir/active" "$dest"; then
+      echo "Keeping your changes to $dest. Previous branding is in $dir." >&2
+      status=1
+      continue
+    fi
+    if [[ $theme != spacedock-dark || ! -f $dir/selected ]]; then
+      if [[ -f $dir/original ]]; then
+        replace "$dir/original" "$dest"
+      else
+        rm -- "$dest"
+      fi
+      rm -- "$dir/active"
+      continue
+    fi
+  elif [[ $theme == spacedock-dark && -f $dir/selected ]]; then
+    if [[ -f $dest ]]; then
+      replace "$dest" "$dir/original"
+    else
+      rm -f -- "$dir/original"
+    fi
+  else
+    continue
+  fi
+
+  if ! cmp -s "$dir/selected" "$dir/active"; then
+    replace "$dir/selected" "$dest"
+    replace "$dir/selected" "$dir/active"
+  fi
+done
+exit "$status"
