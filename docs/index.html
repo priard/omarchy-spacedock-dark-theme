@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spacedock Omarchy Theme</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: var(--font-sans, Inter, system-ui, sans-serif);
+      color: var(--foreground, CanvasText);
+    }
+    * { box-sizing: border-box }
+    body { margin: 0 }
+    main { max-width: 1240px; margin-inline: auto }
+    img { display: block; width: 100%; border-radius: var(--radius, 8px) }
+    fieldset {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      border: 0;
+      margin: 14px 0;
+      padding: 0;
+      min-width: 0;
+    }
+    label {
+      position: relative;
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+      padding: 9px 4px;
+      font-weight: 550;
+      font-size: clamp(12px, 2.8vw, 15px);
+      border-radius: var(--radius, 8px);
+      background: var(--secondary, color-mix(in srgb, currentColor 7%, transparent));
+      color: var(--secondary-foreground, CanvasText);
+    }
+    input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+    label:hover { box-shadow: inset 0 0 0 1px var(--border, currentColor) }
+    label:has(input:checked) { color: #091a2b; background: #ffb471 }
+    label:has(input:focus-visible) { outline: 2px solid var(--ring, #71baff); outline-offset: 2px }
+    figure, section { display: none; margin: 0 }
+    main:has(#desktop:checked) .desktop,
+    main:has(#editor:checked) .editor,
+    main:has(#palette:checked) .palette,
+    main:has(#wallpapers:checked) .wallpapers { display: block }
+    figcaption, p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-foreground, color-mix(in srgb, currentColor 80%, transparent));
+      margin: 10px 0 0;
+    }
+    section fieldset { max-width: 400px; margin-inline: auto }
+    section label { font-family: var(--font-mono, monospace); font-size: 13px; padding: 6px }
+    section label:has(input:checked) { color: #091a2b; background: #52d8cb }
+    .frames { display: grid; gap: 10px; --ratio: 32 / 9 }
+    .frames img { object-fit: cover; aspect-ratio: var(--ratio) }
+    section:has(#wide:checked) .frames { --ratio: 21 / 9 }
+    section:has(#standard:checked) .frames { --ratio: 16 / 9 }
+    section:has(#tall:checked) .frames { --ratio: 16 / 10 }
+    @media (min-width: 640px) {
+      section:has(#standard:checked, #tall:checked) .frames { grid-template-columns: repeat(2, 1fr) }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="cover.webp" alt="Spacedock Omarchy Theme" width="2400" style="aspect-ratio: 2">
+    <fieldset aria-label="Preview">
+      <label><input id="desktop" type="radio" name="view" checked>Desktop</label>
+      <label><input id="editor" type="radio" name="view">Syntax</label>
+      <label><input id="palette" type="radio" name="view">Palette</label>
+      <label><input id="wallpapers" type="radio" name="view">Wallpapers</label>
+    </fieldset>
+    <figure class="desktop">
+      <img src="desktop.webp" alt="Neovim and Foot on either side of the rings, with Spacedock below.">
+      <figcaption>Horizon on a 32:9 desktop with the optional Spacedock plugin. The amber border marks the focused window.</figcaption>
+    </figure>
+    <figure class="editor">
+      <img src="editor.webp" alt="Lua code in Neovim on the 16:9 edition of Liftoff.">
+      <figcaption>Neovim in Foot on Liftoff. Aether highlights Lua functions in blue, strings in green and numbers in orange.</figcaption>
+    </figure>
+    <figure class="palette">
+      <img src="palette.png" alt="Sixteen ANSI colors, five surface and accent swatches, window borders and nine Papercraft icons.">
+      <figcaption>Rows 00–07 and 08–15 show normal and bright terminal colors. The text contrast on the base surface is 13.7 to 1.</figcaption>
+    </figure>
+    <section class="wallpapers" aria-label="Compare wallpaper framing">
+      <fieldset aria-label="Screen aspect ratio">
+        <label><input id="panorama" name="ratio" type="radio" checked>32:9</label>
+        <label><input id="wide" name="ratio" type="radio">21:9</label>
+        <label><input id="standard" name="ratio" type="radio">16:9</label>
+        <label><input id="tall" name="ratio" type="radio">16:10</label>
+      </fieldset>
+      <div class="frames">
+        <img src="../backgrounds/1-horizon.webp" alt="Horizon, a ringed planet in a blue nebula.">
+        <img src="../backgrounds/3-liftoff.webp" alt="Liftoff, a rocket rising beneath the crescent moon.">
+      </div>
+      <p>Horizon and Liftoff from the installed theme. Each view fills the screen with a center crop. The separate stills in <code>editions/</code> offer alternate framing for Liftoff.</p>
+    </section>
+  </main>
+</body>
+</html>

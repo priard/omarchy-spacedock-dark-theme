@@ -1,0 +1,88 @@
+# Original artwork
+
+- `night.png` is the clean launch illustration shown as Liftoff in the Spacedock demo.
+- `orbit.h` contains the original planet, ring and nebula renderer and the star field.
+- `orbit.cpp` shows how the layers were composed for Horizon in the demo.
+
+To recreate the reference render with Qt 6 Gui, GCC and OpenMP, run these
+commands from the project root.
+
+```sh
+mkdir -p build/original/home/Orion
+g++ -std=c++20 -O3 -fopenmp -fPIC artwork/orbit.cpp -o build/original/orbit $(pkg-config --cflags --libs Qt6Gui Qt6Core)
+(cd build/original && ./orbit)
+```
+
+## Theme renders
+
+The finished theme only needs `colors.toml` and `backgrounds/`. All commands
+below run from the project root.
+
+- `horizon.cpp` uses the film's noise and colour functions from `orbit.h`.
+  It projects a repeating cloud texture onto the sphere and integrates ring
+  opacity over each pixel. The still and the intro use the same camera at
+  rest. Drift samples a full cycle on the half-open interval [0, 16).
+- Liftoff uses `liftoff-wide.png` for the panorama and the original `night.png`
+  for 16:9. After upscaling and framing, `liftoff.cpp` blends in the detailed
+  launch and tracking station artwork from `liftoff/`. It matches the sky
+  gradients and applies fine monochrome grain at the final pixel size.
+  The 16:10 edition comes from the full-height panorama before WebP encoding.
+  Its framing places the rocket about 73% across the screen.
+  Horizon is rendered at output size and uses its own texture.
+
+Rebuilding uses GCC, Qt 6 Gui, OpenMP, ImageMagick and FFmpeg with libx265
+and HEVC NVENC. For the paintings, place
+[realesrgan-ncnn-vulkan](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0)
+and its bundled models together and put the executable on PATH or set
+`REALESRGAN` to its absolute path. Intermediate images stay in `build/scale/`.
+
+```sh
+artwork/render.sh paintings
+artwork/render.sh stills
+artwork/render.sh intro
+artwork/render.sh loop
+artwork/check.sh
+```
+
+Running `artwork/render.sh` without arguments rebuilds all four targets.
+For a lighter print, use `GRAIN=0.75 artwork/render.sh paintings`. The default
+is 1.0. Setting it to 0 keeps the painted texture without the final grain pass.
+
+The check uses Omarchy 4.6.1, GNU Awk, ImageMagick and FFmpeg. The Omarchy preview
+treats every top-level file as an image, so the check gives it a temporary
+copy with a decoded poster for Drift. The checks cover resolved text contrast,
+the still sizes, the actual MP4 files, the intro resolver, the final frame and
+the loop boundary. If the renderer is built, it compares the uncompressed
+frames at 0 and 16 seconds and checks the projected edges of the rings and
+near moon against the 16:10 crop at every frame of Drift.
+The desktop preview is saved to `build/desktop.png`.
+
+## Desktop previews
+
+The [gallery](../docs/index.html) opens locally without a server. The two
+desktop images use a temporary headless Sway session with the real
+[Spacedock plugin](https://github.com/priard/spacedock) 0.13.0, Foot,
+Neovim, Aether and JetBrains Mono. Omarchy generated the application colors
+from this theme. The window placement, border gradients, status line and
+terminal examples were staged for the previews.
+
+The [cover](../docs/cover.webp) uses the 16:9 Liftoff illustration and the
+three-stripe mark from the film. The [palette](../docs/palette.png) follows
+Foot's ANSI order. Its application icons use Omarchy's Papercraft set.
+The recolored Neovim mark is by Jason Long
+([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
+The footprint in the recolored Foot icon is by Lennard Hofmann
+([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+
+## Release archive
+
+The archive contains just the runtime palette and backgrounds. From the
+repository root, build it from the annotated tag matching `VERSION`.
+
+```sh
+version=$(cat VERSION)
+mkdir -p build/releases
+git archive --prefix=spacedock/ --format=tar.gz \
+  -o "build/releases/spacedock-$version.tar.gz" "v$version" -- colors.toml backgrounds
+(cd build/releases && sha256sum "spacedock-$version.tar.gz" >"spacedock-$version.tar.gz.sha256")
+```
